@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Oswald:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Dark military FPS theme */
+    --background: 220 15% 7%;
+    --foreground: 60 20% 90%;
+
+    --card: 220 15% 10%;
+    --card-foreground: 60 20% 90%;
+
+    --popover: 220 15% 10%;
+    --popover-foreground: 60 20% 90%;
+
+    --primary: 82 80% 45%;
+    --primary-foreground: 220 15% 7%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 60 20% 80%;
+
+    --muted: 220 15% 13%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 15 90% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 82 80% 45%;
+
+    --radius: 0.25rem;
+
+    /* Game specific tokens */
+    --team-ct: 210 80% 55%;
+    --team-t: 25 90% 55%;
+    --health-full: 82 80% 45%;
+    --health-low: 0 80% 50%;
+    --ammo-color: 45 90% 60%;
+    --crosshair: 82 80% 55%;
+    --hud-bg: 220 15% 5%;
+    --kill-feed: 0 80% 50%;
+    --headshot: 35 100% 60%;
+
+    /* Gradients */
+    --gradient-dark: linear-gradient(135deg, hsl(220 15% 5%), hsl(220 20% 10%));
+    --gradient-menu: linear-gradient(180deg, hsl(220 15% 5%) 0%, hsl(220 20% 8%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(82 80% 40%), hsl(82 80% 55%));
+    --gradient-ct: linear-gradient(135deg, hsl(210 80% 45%), hsl(210 80% 60%));
+    --gradient-t: linear-gradient(135deg, hsl(25 90% 45%), hsl(25 90% 60%));
+
+    /* Shadows */
+    --shadow-glow-primary: 0 0 20px hsl(82 80% 45% / 0.4);
+    --shadow-glow-ct: 0 0 20px hsl(210 80% 55% / 0.4);
+    --shadow-glow-t: 0 0 20px hsl(25 90% 55% / 0.4);
+
+    --sidebar-background: 220 15% 8%;
+    --sidebar-foreground: 60 20% 80%;
+    --sidebar-primary: 82 80% 45%;
+    --sidebar-primary-foreground: 220 15% 7%;
+    --sidebar-accent: 220 15% 13%;
+    --sidebar-accent-foreground: 60 20% 80%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 82 80% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  code, .mono {
+    font-family: 'Share Tech Mono', monospace;
+  }
+}
+
+@layer components {
+  .fps-panel {
+    @apply bg-card border border-border backdrop-blur-sm;
+    background: hsl(var(--card) / 0.95);
+  }
+
+  .team-ct {
+    color: hsl(var(--team-ct));
+    border-color: hsl(var(--team-ct));
+  }
+
+  .team-t {
+    color: hsl(var(--team-t));
+    border-color: hsl(var(--team-t));
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-glow-primary);
+  }
+
+  .scanline {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(0 0% 0% / 0.05) 2px,
+      hsl(0 0% 0% / 0.05) 4px
+    );
+  }
+
+  .corner-border {
+    position: relative;
+  }
+  .corner-border::before,
+  .corner-border::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: hsl(var(--primary));
+    border-style: solid;
+  }
+  .corner-border::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+  }
+  .corner-border::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .health-bar-fill {
+    transition: width 0.3s ease;
+  }
+
+  .crosshair-dot {
+    width: 4px;
+    height: 4px;
+    background: hsl(var(--crosshair));
+    border-radius: 50%;
+    box-shadow: 0 0 6px hsl(var(--crosshair) / 0.8);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Crosshair cursor for game */
+.game-canvas {
+  cursor: crosshair;
+}
+
+/* Kill feed animation */
+@keyframes kill-feed-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes damage-flash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes menu-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(82 80% 45% / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(82 80% 45% / 0.6); }
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.kill-feed-item {
+  animation: kill-feed-in 0.3s ease forwards;
+}
+
+.damage-flash {
+  animation: damage-flash 0.3s ease;
+}
+
+.menu-glow {
+  animation: menu-glow 3s ease infinite;
+}
